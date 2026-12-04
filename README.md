@@ -69,6 +69,8 @@ For immediate evaluation, the portal includes pre-seeded accounts corresponding 
 
 *(Note: The login screen also features 1-click demo buttons for testing all 3 tiers instantly).*
 
+* **System Administration & Architecture Docs:** See [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) for the complete breakdown of programming languages, libraries, and Mermaid pipeline diagrams.
+
 ---
 
 ## 💻 Running the Portal
@@ -93,6 +95,8 @@ npm test
 
 ```
 Another/
+├── docs/
+│   └── SYSTEM_ARCHITECTURE.md # Complete language stack & system pipeline documentation
 ├── server.js               # Express application with security headers, intranet discovery & SPA routing
 ├── database.js             # SQLite schema, tables, seed data, and SHA-256 tamper-evident hash chain
 ├── test_suite.js           # Automated end-to-end RBAC and security test suite
