@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role-Based Gatekeeper | Identity & Access Control Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+  <div id="app">
+    <!-- LOGIN VIEW (Shown when not authenticated) -->
+    <section id="loginView" class="view-container login-layout">
+      <div class="login-split">
+        <!-- Presentation / Context Side -->
+        <div class="login-hero">
+          <div class="hero-brand">
+            <div class="brand-shield-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+                <path d="M12 13v3"/>
+              </svg>
+            </div>
+            <div>
+              <span class="badge-gold">ENTERPRISE INTRANET SECURITY</span>
+              <h1>Role-Based Gatekeeper</h1>
+              <p class="hero-sub">Identity & Access Control Portal</p>
+            </div>
+          </div>
+
+          <div class="hero-pitch">
+            A lightweight, web-based identity management system designed for internal organization use to authenticate credentials, enforce strict role-based privilege controls, and isolate confidential files.
+          </div>
+
+          <!-- Problem Statements Card -->
+          <div class="hero-problems">
+            <h3>Enterprise Security Pillars</h3>
+            <div class="problem-grid">
+              <div class="problem-item">
+                <span class="p-num">1</span>
+                <div>
+                  <strong>Uncontrolled Role Access</strong>
+                  <p>Strict boundaries prevent users from operating outside their role scope.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <span class="p-num">2</span>
+                <div>
+                  <strong>Privilege Escalation Risk</strong>
+                  <p>API-layer verification blocks unauthorized traversal to elevated features.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <span class="p-num">3</span>
+                <div>
+                  <strong>Sensitive File Exposure</strong>
+                  <p>Confidential files isolated in restricted storage with verified clearance.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <span class="p-num">4</span>
+                <div>
+                  <strong>Tamper-Evident Auditability</strong>
+                  <p>Cryptographic SHA-256 chain logs every authentication and access attempt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-footer">
+            <span class="team-label">PROJECT LEADERSHIP & DEVELOPMENT:</span>
+            <div class="team-members">
+              <span class="lead">Francis Dave T. Fernandez (Project Leader)</span>
+              <span>Jeremiah N. Lumague</span>
+              <span>Stephen Pius T. Ramboyong</span>
+              <span>Jayson P. Garcia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Login Form Side -->
+        <div class="login-panel">
+          <div class="login-card">
+            <div class="login-card-header">
+              <h2>Secure Portal Authentication</h2>
+              <p>Enter your enterprise credentials or choose a quick demo identity.</p>
+            </div>
+
+            <!-- One-Click Demo Role Selector -->
+            <div class="demo-identities">
+              <label class="section-label">QUICK DEMO ACCESS (3 TIERS):</label>
+              <div class="demo-btn-group">
+                <button type="button" class="btn-demo demo-admin" onclick="window.app.fillCredentials('admin@gatekeeper.local', 'Admin@12345')">
+                  <span class="demo-role-badge badge-admin">ADMIN</span>
+                  <div class="demo-info">
+                    <strong>Francis Dave T. Fernandez</strong>
+                    <small>Full Governance & Provisioning</small>
+                  </div>
+                </button>
+                <button type="button" class="btn-demo demo-manager" onclick="window.app.fillCredentials('manager@gatekeeper.local', 'Manager@12345')">
+                  <span class="demo-role-badge badge-manager">MANAGER</span>
+                  <div class="demo-info">
+                    <strong>Jeremiah N. Lumague</strong>
+                    <small>Confidential Vault Access</small>
+                  </div>
+                </button>
+                <button type="button" class="btn-demo demo-staff" onclick="window.app.fillCredentials('staff@gatekeeper.local', 'Staff@12345')">
+                  <span class="demo-role-badge badge-staff">STAFF</span>
+                  <div class="demo-info">
+                    <strong>Stephen Pius T. Ramboyong</strong>
+                    <small>Public Staff Scope Only</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="divider"><span>OR MANUAL LOGIN</span></div>
+
+            <form id="loginForm" onsubmit="window.app.handleLogin(event)">
+              <div class="form-group">
+                <label for="loginEmail">Enterprise Email Address</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <input type="email" id="loginEmail" required placeholder="user@gatekeeper.local" autocomplete="username">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Credential Key / Password</label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <input type="password" id="loginPassword" required placeholder="••••••••••••" autocomplete="current-password">
+                </div>
+              </div>
+
+              <div id="loginAlert" class="alert-box alert-danger hidden"></div>
+
+              <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">
+                <span>Authenticate & Open Session</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </form>
+
+            <div class="login-footer-info">
+              <span class="status-indicator-dot online"></span>
+              <span>Intranet Server Online &bull; 100% Offline Persistence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL MAIN DASHBOARD VIEW (Shown when authenticated) -->
+    <div id="portalView" class="portal-layout hidden">
+      <!-- Top Navigation Header -->
+      <header class="top-nav">
+        <div class="nav-brand">
+          <div class="brand-shield-mini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="11" r="2"/>
+              <path d="M12 13v3"/>
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <span class="portal-name">ROLE-BASED GATEKEEPER</span>
+            <span class="portal-sub">Identity & Access Control Portal</span>
+          </div>
+        </div>
+
+        <div class="nav-center-status">
+          <span class="network-badge">
+            <span class="status-indicator-dot online"></span>
+            <span id="navIntranetIp">INTRANET ACTIVE</span>
+          </span>
+          <span class="security-level-badge" id="navClearanceBadge">
+            CLEARANCE: <span id="navClearanceText">STAFF</span>
+          </span>
+        </div>
+
+        <div class="nav-user-actions">
+          <!-- Active User Profile Pill -->
+          <div class="user-profile-pill">
+            <div class="user-avatar" id="navAvatar">FD</div>
+            <div class="user-meta">
+              <span class="user-name" id="navUserName">Francis Dave Fernandez</span>
+              <span class="user-role-badge badge-admin" id="navUserRole">ADMIN</span>
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-danger-outline" onclick="window.app.handleLogout()" title="Terminate Session">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="portal-body">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+          <nav class="nav-menu">
+            <div class="nav-group">
+              <button type="button" class="nav-section-toggle" aria-expanded="true" onclick="window.app.toggleNavGroup(this)">
+                <span>MAIN ACCESS</span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="nav-group-items">
+                <button class="nav-link active" data-tab="tab-overview" onclick="window.app.navigateTab('tab-overview')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                  </svg>
+                  <span>Security Overview</span>
+                </button>
+
+                <button class="nav-link" data-tab="tab-vault" onclick="window.app.navigateTab('tab-vault')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Confidential Vault</span>
+                  <span class="nav-pill" id="vaultFileCountBadge">0</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-group">
+              <button type="button" class="nav-section-toggle" aria-expanded="true" onclick="window.app.toggleNavGroup(this)">
+                <span>AUDIT & COMPLIANCE</span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="nav-group-items">
+                <button class="nav-link" data-tab="tab-audit" onclick="window.app.navigateTab('tab-audit')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                  </svg>
+                  <span>Security Audit Log</span>
+                </button>
+
+                <button class="nav-link nav-admin-only" data-tab="tab-backup" onclick="window.app.navigateTab('tab-backup')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <span>Backup & Recovery</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-group nav-admin-only">
+              <button type="button" class="nav-section-toggle" aria-expanded="true" onclick="window.app.toggleNavGroup(this)">
+                <span>ADMINISTRATION</span>
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="nav-group-items">
+                <button class="nav-link nav-admin-only" data-tab="tab-users" onclick="window.app.navigateTab('tab-users')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                  <span>User Governance</span>
+                </button>
+
+                <button class="nav-link nav-admin-only" data-tab="tab-sessions" onclick="window.app.navigateTab('tab-sessions')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  </svg>
+                  <span>Active Sessions</span>
+                  <span class="nav-pill pill-alert" id="activeSessionsCount">0</span>
+                </button>
+
+                <button class="nav-link nav-admin-only" data-tab="tab-system" onclick="window.app.navigateTab('tab-system')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                    <line x1="6" y1="6" x2="6.01" y2="6"/>
+                    <line x1="6" y1="18" x2="6.01" y2="18"/>
+                  </svg>
+                  <span>System & Storage</span>
+                </button>
+              </div>
+            </div>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="offline-badge">
+              <span class="pulse-ring"></span>
+              <div>
+                <strong>OFFLINE MODE</strong>
+                <small>Air-Gapped Local DB</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Tab Content Area -->
+        <main class="content-viewport">
+
+          <!-- TAB 1: OVERVIEW -->
+          <section id="tab-overview" class="content-tab active">
+            <div class="page-header">
+              <div>
+                <h1>Gatekeeper Access Telemetry</h1>
+                <p class="page-subtitle">Real-time status of role-based boundaries, identity sessions, and vault isolation.</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-outline btn-sm" onclick="window.app.refreshAllData()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                  </svg>
+                  <span>Refresh Telemetry</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Privilege Escalation & Access Status Alert -->
+            <div id="roleClearanceBanner" class="role-banner banner-admin">
+              <div class="role-banner-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div class="role-banner-content">
+                <div class="role-banner-title">
+                  CURRENT ACCESS TIER: <span id="bannerRoleName">ADMINISTRATOR</span>
+                </div>
+                <div class="role-banner-desc" id="bannerRoleDesc">
+                  You possess full supervisory rights across identity governance, server provisioning, session invalidation, and confidential vault isolation.
+                </div>
+              </div>
+              <div class="role-banner-tag" id="bannerRoleTag">FULL CLEARANCE</div>
+            </div>
+
+            <!-- Metric Cards Grid -->
+            <div class="metrics-grid">
+              <div class="card metric-card">
+                <div class="metric-icon icon-gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div class="metric-details">
+                  <span class="metric-label">Governed Users</span>
+                  <span class="metric-value" id="statUsersTotal">-</span>
+                  <span class="metric-sub" id="statUsersActive">Active across tiers</span>
+                </div>
+              </div>
+
+              <div class="card metric-card">
+                <div class="metric-icon icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 14 14"/>
+                  </svg>
+                </div>
+                <div class="metric-details">
+                  <span class="metric-label">Active Sessions</span>
+                  <span class="metric-value" id="statSessionsActive">-</span>
+                  <span class="metric-sub">Live intranet connections</span>
+                </div>
+              </div>
+
+              <div class="card metric-card">
+                <div class="metric-icon icon-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </div>
+                <div class="metric-details">
+                  <span class="metric-label">Vault Documents</span>
+                  <span class="metric-value" id="statVaultTotal">-</span>
+                  <span class="metric-sub" id="statVaultConfidential">- Confidential isolated</span>
+                </div>
+              </div>
+
+              <div class="card metric-card">
+                <div class="metric-icon icon-red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div class="metric-details">
+                  <span class="metric-label">Threat Interceptions</span>
+                  <span class="metric-value" id="statThreatsBlocked">-</span>
+                  <span class="metric-sub">401/403 Escalations blocked</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dashboard Columns -->
+            <div class="dashboard-columns">
+              <!-- Left Column: Security Incidents & Activity Feed -->
+              <div class="card dashboard-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <span class="live-dot"></span>
+                    <h3>Recent Security Events & Incidents</h3>
+                  </div>
+                  <button class="btn btn-xs btn-outline" onclick="window.app.navigateTab('tab-audit')">Full Audit Stream &rarr;</button>
+                </div>
+                <div class="incident-list" id="dashboardIncidentsList">
+                  <div class="empty-state">Loading security feed...</div>
+                </div>
+              </div>
+
+              <!-- Right Column: 3-Tier Role Boundaries Matrix -->
+              <div class="card dashboard-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="text-gold">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                      <polyline points="2 17 12 22 22 17"/>
+                      <polyline points="2 12 12 17 22 12"/>
+                    </svg>
+                    <h3>Role Access Matrix & Boundaries</h3>
+                  </div>
+                </div>
+                <div class="role-matrix-table-wrap">
+                  <table class="table role-matrix-table">
+                    <thead>
+                      <tr>
+                        <th>Capability / Scope</th>
+                        <th><span class="badge-admin">ADMIN</span></th>
+                        <th><span class="badge-manager">MGR</span></th>
+                        <th><span class="badge-staff">STAFF</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>General Staff Handbook & Docs</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-yes">&check;</span></td>
+                      </tr>
+                      <tr>
+                        <td>Confidential Manager Vault Access</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                      </tr>
+                      <tr>
+                        <td>Upload / Delete Confidential Files</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                      </tr>
+                      <tr>
+                        <td>Tamper-Evident Security Audit Log</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                      </tr>
+                      <tr>
+                        <td>User Provisioning & Role Modification</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                      </tr>
+                      <tr>
+                        <td>Active Session Termination (Force Logout)</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                      </tr>
+                      <tr>
+                        <td>Backup & Disaster Recovery Restore</td>
+                        <td><span class="check-yes">&check;</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                        <td><span class="check-no">&cross; 403</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="matrix-notice">
+                  Strictly evaluated at the API layer. Frontend tampering returns immediate HTTP 403 Forbidden.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: CONFIDENTIAL MANAGER VAULT -->
+          <section id="tab-vault" class="content-tab">
+            <div class="page-header">
+              <div>
+                <h1>Confidential Manager Vault</h1>
+                <p class="page-subtitle">Upload, view, download, and delete operations are isolated across security classifications.</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-primary" onclick="window.app.openUploadModal()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <span>Upload Document</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vault Scope Filters -->
+            <div class="vault-filter-bar">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-filter active" data-filter="ALL" onclick="window.app.filterVault('ALL', this)">All Documents (<span id="vaultAllCount">0</span>)</button>
+                <button class="btn btn-sm btn-filter" data-filter="CONFIDENTIAL" onclick="window.app.filterVault('CONFIDENTIAL', this)">
+                  <span class="badge-confidential-mini">CONFIDENTIAL VAULT</span>
+                </button>
+                <button class="btn btn-sm btn-filter" data-filter="PUBLIC" onclick="window.app.filterVault('PUBLIC', this)">General Staff Docs</button>
+              </div>
+
+              <!-- Privilege Escalation Test Button (for demonstrating Problem 2 & 3 from slides!) -->
+              <div class="test-exploit-wrap">
+                <button class="btn btn-sm btn-outline-danger" onclick="window.app.testPrivilegeEscalation()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  <span>Simulate Unauthorized Escalation Attempt</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vault Search, Filter & Sort Toolbar -->
+            <div class="vault-controls-bar">
+              <div class="vault-search-wrap">
+                <svg class="vault-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                  type="text"
+                  id="vaultSearchInput"
+                  placeholder="Search by document name, uploader, role, or hash..."
+                  oninput="window.app.handleVaultSearch(this.value)"
+                >
+                <button
+                  type="button"
+                  id="vaultSearchClearBtn"
+                  class="vault-search-clear hidden"
+                  onclick="window.app.clearVaultSearch()"
+                  title="Clear search"
+                >&times;</button>
+              </div>
+
+              <div class="vault-select-group">
+                <div class="vault-select-wrap">
+                  <label for="vaultRoleFilter">Filter Access</label>
+                  <select id="vaultRoleFilter" onchange="window.app.handleVaultRoleFilter(this.value)">
+                    <option value="ALL">All Access Scopes</option>
+                    <option value="ADMIN_ONLY">Admin Only</option>
+                    <option value="MANAGERS">Managers &amp; Admins</option>
+                    <option value="STAFF">All Staff (Public)</option>
+                    <option value="OVERRIDES">With User Overrides</option>
+                  </select>
+                </div>
+
+                <div class="vault-select-wrap">
+                  <label for="vaultSortSelect">Sort By</label>
+                  <select id="vaultSortSelect" onchange="window.app.handleVaultSort(this.value)">
+                    <option value="date_desc">Date: Newest First</option>
+                    <option value="date_asc">Date: Oldest First</option>
+                    <option value="name_asc">Alphabetical: A &ndash; Z</option>
+                    <option value="name_desc">Alphabetical: Z &ndash; A</option>
+                    <option value="size_desc">File Size: Largest First</option>
+                    <option value="size_asc">File Size: Smallest First</option>
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  id="vaultResetFiltersBtn"
+                  class="btn btn-sm btn-outline hidden"
+                  onclick="window.app.resetVaultControls()"
+                >Reset</button>
+              </div>
+
+              <span class="vault-result-count" id="vaultResultCount">Showing 0 of 0</span>
+            </div>
+
+            <!-- File Registry Table -->
+            <div class="card table-card">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Document Name</th>
+                      <th>Classification</th>
+                      <th>Who Can Access</th>
+                      <th>Size</th>
+                      <th>Uploaded By</th>
+                      <th>Date</th>
+                      <th>SHA-256 Checksum</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vaultFilesTableBody">
+                    <tr><td colspan="8" class="text-center">Loading vault registry...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: USER GOVERNANCE (ADMIN ONLY) -->
+          <section id="tab-users" class="content-tab">
+            <div class="page-header">
+              <div>
+                <h1>User Identity Governance</h1>
+                <p class="page-subtitle">Configure user roles, permission structures, credential verification, and status across organizational tiers.</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-primary" onclick="window.app.openCreateUserModal()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                  <span>Create User Account</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card table-card">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>User Name</th>
+                      <th>Email Address</th>
+                      <th>Role Tier</th>
+                      <th>Department</th>
+                      <th>Account Status</th>
+                      <th>Last Login</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersTableBody">
+                    <tr><td colspan="7" class="text-center">Loading users...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: ACTIVE SESSIONS (ADMIN ONLY) -->
+          <section id="tab-sessions" class="content-tab">
+            <div class="page-header">
+              <div>
+                <h1>Multi-Tier Session Inspector</h1>
+                <p class="page-subtitle">Inspect active sessions across the local intranet. Administrators can force log out any active session instantly.</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-outline btn-sm" onclick="window.app.loadSessions()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                  </svg>
+                  <span>Refresh Sessions</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card table-card">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Role</th>
+                      <th>IP Address</th>
+                      <th>User Agent</th>
+                      <th>Session Status</th>
+                      <th>Login Timestamp</th>
+                      <th>Last Active</th>
+                      <th>Control</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sessionsTableBody">
+                    <tr><td colspan="8" class="text-center">Loading active sessions...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 5: SYSTEM ADMINISTRATION & STORAGE (ADMIN ONLY) -->
+          <section id="tab-system" class="content-tab">
+            <div class="page-header">
+              <div>
+                <h1>System Administration & Storage</h1>
+                <p class="page-subtitle">Server provisioning, physical repository directory paths, intranet network configuration.</p>
+              </div>
+            </div>
+
+            <div class="admin-grid">
+              <!-- Server Provisioning & Runtime Card -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="text-gold">
+                      <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                      <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                    </svg>
+                    <h3>Server Provisioning & Runtime</h3>
+                  </div>
+                  <span class="badge-success">OPERATIONAL</span>
+                </div>
+                <div class="sys-info-grid">
+                  <div class="sys-info-row">
+                    <span class="sys-label">Node.js Runtime:</span>
+                    <span class="sys-val" id="sysNodeVersion">-</span>
+                  </div>
+                  <div class="sys-info-row">
+                    <span class="sys-label">Platform Host:</span>
+                    <span class="sys-val" id="sysPlatform">-</span>
+                  </div>
+                  <div class="sys-info-row">
+                    <span class="sys-label">Server Hostname:</span>
+                    <span class="sys-val" id="sysHostname">-</span>
+                  </div>
+                  <div class="sys-info-row">
+                    <span class="sys-label">Process Uptime:</span>
+                    <span class="sys-val" id="sysUptime">-</span>
+                  </div>
+                  <div class="sys-info-row">
+                    <span class="sys-label">Memory Usage (RSS):</span>
+                    <span class="sys-val" id="sysMemoryRss">-</span>
+                  </div>
+                  <div class="sys-info-row">
+                    <span class="sys-label">Persistence Engine:</span>
+                    <span class="sys-val">Local SQLite (WAL mode) &bull; Zero Cloud Dependency</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Network Intranet Configuration Card -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="text-blue">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="2" y1="12" x2="22" y2="12"/>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <h3>Network & Intranet Endpoints</h3>
+                  </div>
+                  <span class="badge-blue">ACTIVE LISTENER</span>
+                </div>
+                <p class="card-intro">Colleagues and devices on the local area network (LAN) can connect via these endpoints:</p>
+                <div class="endpoints-list" id="sysEndpointsList">
+                  <div class="endpoint-item">Loading endpoints...</div>
+                </div>
+              </div>
+
+              <!-- Storage & Physical Directory Isolation Card -->
+              <div class="card full-width">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="text-purple">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <h3>Storage Management & Directory Isolation</h3>
+                  </div>
+                  <span class="sys-val" id="sysTotalStorage">Total: -</span>
+                </div>
+                <div class="storage-paths-grid" id="storagePathsGrid">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 6: SECURITY AUDIT LOG -->
+          <section id="tab-audit" class="content-tab">
+            <div class="page-header">
+              <div>
+                <h1>Security Audit Log (Tamper-Evident)</h1>
+                <p class="page-subtitle">Timestamped records of logins, 401 failures, and file operations with continuous cryptographic SHA-256 chain verification.</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-outline btn-sm" onclick="window.app.verifyAuditChain()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <polyline points="9 12 11 14 15 10"/>
+                  </svg>
+                  <span>Verify Hash Chain Integrity</span>
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="window.app.exportAuditLog('csv')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Export CSV</span>
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="window.app.exportAuditLog('json')">Export JSON</button>
+              </div>
+            </div>
+
+            <!-- Hash Chain Integrity Certificate Banner -->
+            <div id="chainVerificationBox" class="chain-box hidden">
+              <div class="chain-box-header">
+                <strong id="chainVerificationTitle">Cryptographic Chain Verification</strong>
+                <button class="btn-close-sm" onclick="this.parentElement.parentElement.classList.add('hidden')">&times;</button>
+              </div>
+              <p id="chainVerificationDesc"></p>
+            </div>
+
+            <!-- Audit Filter Bar -->
+            <div class="audit-filter-bar">
+              <div class="filter-inputs">
+                <select id="auditSeverityFilter" onchange="window.app.loadAuditLogs()">
+                  <option value="ALL">All Severities</option>
+                  <option value="DANGER">DANGER (Incident)</option>
+                  <option value="WARNING">WARNING (Alert)</option>
+                  <option value="INFO">INFO (Normal)</option>
+                  <option value="SUCCESS">SUCCESS (Clear)</option>
+                </select>
+
+                <select id="auditRoleFilter" onchange="window.app.loadAuditLogs()">
+                  <option value="ALL">All Roles</option>
+                  <option value="ADMIN">ADMIN</option>
+                  <option value="MANAGER">MANAGER</option>
+                  <option value="STAFF">STAFF</option>
+                  <option value="SYSTEM">SYSTEM</option>
+                </select>
+
+                <input type="text" id="auditSearchInput" placeholder="Search keyword, user, action, IP..." onkeyup="if(event.key==='Enter') window.app.loadAuditLogs()">
+                <button class="btn btn-sm btn-primary" onclick="window.app.loadAuditLogs()">Filter</button>
+              </div>
+              <span class="log-count" id="auditTotalCount">Total: 0 records</span>
+            </div>
+
+            <div class="card table-card">
+              <div class="table-responsive">
+                <table class="table audit-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Timestamp</th>
+                      <th>Severity</th>
+                      <th>Event Type</th>
+                      <th>Actor</th>
+                      <th>Role</th>
+                      <th>IP Address</th>
+                      <th>Action / Resource</th>
+                      <th>Details</th>
+                      <th>Tamper Hash</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditTableBody">
+                    <tr><td colspan="10" class="text-center">Loading audit log stream...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 7: BACKUP & RECOVERY (ADMIN ONLY) -->
+          <section id="tab-backup" class="content-tab">
+            <div class="page-header">
+              <div>
+                <h1>Backup & Disaster Recovery</h1>
+                <p class="page-subtitle">Recover deleted vault files within 30 days, manage local database snapshots, and execute permanent cleanup.</p>
+              </div>
+              <div class="page-actions">
+                <button class="btn btn-primary" onclick="window.app.createBackup()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                    <polyline points="17 21 17 13 7 13 7 21"/>
+                    <polyline points="7 3 7 8 15 8"/>
+                  </svg>
+                  <span>Create Instant Backup</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Deleted Vault Files Recovery (30-Day Retention) -->
+            <div class="card table-card recovery-section-card">
+              <div class="recovery-card-header">
+                <div class="card-title-group">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="text-gold">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                  </svg>
+                  <div>
+                    <h3>Deleted Files Recovery (30-Day Retention)</h3>
+                    <small class="recovery-sub">Deleted vault documents are stored here for 30 days and automatically purged if not restored.</small>
+                  </div>
+                </div>
+                <span class="badge-gold" id="deletedFilesCountBadge">0 RECOVERABLE</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Document Name</th>
+                      <th>Classification</th>
+                      <th>Size</th>
+                      <th>Deleted By</th>
+                      <th>Deleted Date</th>
+                      <th>Auto-Delete Countdown</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deletedFilesTableBody">
+                    <tr><td colspan="7" class="text-center">Checking deleted files recovery queue...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Database Backup Snapshots -->
+            <div class="card table-card">
+              <div class="recovery-card-header">
+                <div class="card-title-group">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" class="text-blue">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                  </svg>
+                  <div>
+                    <h3>System Database Snapshots</h3>
+                    <small class="recovery-sub">Offline JSON snapshots of users, vault registry, access policies, and audit logs.</small>
+                  </div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Backup Archive</th>
+                      <th>File Size</th>
+                      <th>Creation Date</th>
+                      <th>Checksum & Integrity</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="backupsTableBody">
+                    <tr><td colspan="5" class="text-center">Loading backup archives...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UPLOAD FILE -->
+  <div id="uploadModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Upload Document into Vault</h3>
+        <button class="modal-close" onclick="window.app.closeUploadModal()">&times;</button>
+      </div>
+      <form id="uploadForm" onsubmit="window.app.handleFileUpload(event)">
+        <div class="form-group">
+          <label for="uploadFileInput">Select Local File</label>
+          <input type="file" id="uploadFileInput" required>
+          <small class="form-hint">Max file size: 25 MB. Executables (.exe, .bat, .sh) are prohibited by security policy.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="uploadClassification">Security Classification Tier</label>
+          <select id="uploadClassification" required>
+            <option value="PUBLIC">General Access (All Staff & Team)</option>
+            <option value="CONFIDENTIAL">Confidential Vault (Managers & Admins Only)</option>
+          </select>
+          <small class="form-hint" id="uploadTierHint">Confidential documents require Manager or Administrator authorization.</small>
+        </div>
+
+        <div id="uploadAlert" class="alert-box alert-danger hidden"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="window.app.closeUploadModal()">Cancel</button>
+          <button type="submit" id="uploadSubmitBtn" class="btn btn-primary">Save to Vault Storage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE USER -->
+  <div id="createUserModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create Identity Account</h3>
+        <button class="modal-close" onclick="window.app.closeCreateUserModal()">&times;</button>
+      </div>
+      <form id="createUserForm" onsubmit="window.app.handleCreateUser(event)">
+        <div class="form-group">
+          <label for="newUserName">Full Name</label>
+          <input type="text" id="newUserName" required placeholder="e.g. Maria Santos">
+        </div>
+        <div class="form-group">
+          <label for="newUserEmail">Enterprise Email</label>
+          <input type="email" id="newUserEmail" required placeholder="m.santos@gatekeeper.local">
+        </div>
+        <div class="form-group">
+          <label for="newUserPassword">Initial Credential Password</label>
+          <input type="password" id="newUserPassword" required placeholder="Minimum 6 characters">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newUserRole">Role Tier Assignment</label>
+            <select id="newUserRole" required>
+              <option value="STAFF">STAFF (Standard Tier)</option>
+              <option value="MANAGER">MANAGER (Elevated Vault Tier)</option>
+              <option value="ADMIN">ADMIN (Full Governance)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newUserDept">Department</label>
+            <input type="text" id="newUserDept" required placeholder="e.g. IT Audit, Finance">
+          </div>
+        </div>
+
+        <div id="createUserAlert" class="alert-box alert-danger hidden"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="window.app.closeCreateUserModal()">Cancel</button>
+          <button type="submit" id="createUserSubmitBtn" class="btn btn-primary">Provision Identity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT USER -->
+  <div id="editUserModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Modify User Identity & Role</h3>
+        <button class="modal-close" onclick="window.app.closeEditUserModal()">&times;</button>
+      </div>
+      <form id="editUserForm" onsubmit="window.app.handleEditUser(event)">
+        <input type="hidden" id="editUserId">
+        <div class="form-group">
+          <label for="editUserName">Full Name</label>
+          <input type="text" id="editUserName" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editUserRole">Role Tier</label>
+            <select id="editUserRole" required>
+              <option value="STAFF">STAFF</option>
+              <option value="MANAGER">MANAGER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editUserStatus">Account Status</label>
+            <select id="editUserStatus" required>
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="SUSPENDED">SUSPENDED</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editUserDept">Department</label>
+          <input type="text" id="editUserDept" required>
+        </div>
+        <div class="form-group">
+          <label for="editUserNewPassword">Reset Password (Optional)</label>
+          <input type="password" id="editUserNewPassword" placeholder="Leave blank to preserve current password">
+        </div>
+
+        <div id="editUserAlert" class="alert-box alert-danger hidden"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="window.app.closeEditUserModal()">Cancel</button>
+          <button type="submit" id="editUserSubmitBtn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT FILE ACCESS -->
+  <div id="editAccessModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h3>Edit Document Access Permissions</h3>
+          <span class="preview-meta" id="editAccessFileName">Document</span>
+        </div>
+        <button class="modal-close" onclick="window.app.closeEditAccessModal()">&times;</button>
+      </div>
+      <form id="editAccessForm" onsubmit="window.app.handleUpdateFileAccess(event)">
+        <input type="hidden" id="editAccessFileId">
+
+        <div class="form-group">
+          <label>Quick Access Presets</label>
+          <div class="access-preset-group">
+            <button type="button" id="presetAdminOnly" class="btn btn-xs btn-outline access-preset-btn" onclick="window.app.applyAccessPreset('ADMIN_ONLY')">Admin Only</button>
+            <button type="button" id="presetManagers" class="btn btn-xs btn-outline access-preset-btn" onclick="window.app.applyAccessPreset('MANAGERS')">Managers &amp; Admins</button>
+            <button type="button" id="presetAllStaff" class="btn btn-xs btn-outline access-preset-btn" onclick="window.app.applyAccessPreset('ALL_STAFF')">All Staff (Public)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Authorized Role Tiers</label>
+          <div class="access-checklist">
+            <label class="access-check-row access-check-locked">
+              <input type="checkbox" id="accessRoleAdmin" value="ADMIN" checked disabled>
+              <span class="badge-admin">ADMIN</span>
+              <span class="access-check-desc">System Administrators (Always retains governance access)</span>
+            </label>
+            <label class="access-check-row" id="accessRoleManagerRow">
+              <input type="checkbox" id="accessRoleManager" value="MANAGER" onchange="window.app.syncAccessModalState()">
+              <span class="badge-manager">MANAGER</span>
+              <span class="access-check-desc" id="accessRoleManagerDesc">Department Managers &amp; Vault Supervisors</span>
+            </label>
+            <label class="access-check-row">
+              <input type="checkbox" id="accessRoleStaff" value="STAFF" onchange="window.app.syncAccessModalState()">
+              <span class="badge-staff">STAFF</span>
+              <span class="access-check-desc">All General Staff (Sets document to PUBLIC scope)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Specific User Access Overrides <span class="label-optional">(Optional)</span></label>
+          <small class="form-hint" style="margin-top:0; margin-bottom:8px;">Grant individual access to specific non-role users without opening the file to their entire role tier.</small>
+          <div id="editAccessUsersList" class="access-users-scroll">
+            <div class="text-center" style="padding:12px; color:var(--text-dim);">Loading users...</div>
+          </div>
+        </div>
+
+        <div id="editAccessSummary" class="access-summary-box"></div>
+        <div id="editAccessAlert" class="alert-box alert-danger hidden"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="window.app.closeEditAccessModal()">Cancel</button>
+          <button type="submit" id="editAccessSubmitBtn" class="btn btn-primary">Save Access Policy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FILE PREVIEW -->
+  <div id="previewModal" class="modal-overlay hidden">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="previewTitle">Document Inspection</h3>
+          <span class="preview-meta" id="previewMeta"></span>
+        </div>
+        <button class="modal-close" onclick="window.app.closePreviewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre class="preview-content" id="previewContent">Loading document...</pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="window.app.closePreviewModal()">Close</button>
+        <button class="btn btn-primary" id="previewDownloadBtn">Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
+

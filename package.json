@@ -1,0 +1,21 @@
+{
+  "name": "role-based-gatekeeper-portal",
+  "version": "1.0.0",
+  "description": "Role-Based Gatekeeper Identity & Access Control Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_suite.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0"
+  }
+}

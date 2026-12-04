@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Runtime SQLite database & WAL files (auto-created and seeded on npm start)
+storage/db/*.db
+storage/db/*.db-shm
+storage/db/*.db-wal
+
+# Local runtime vault files, recovery trash, and backup archives
+storage/vault/
+storage/backups/
+
+# Environment & OS artifacts
+.env
+.DS_Store
+Thumbs.db
+*.log
